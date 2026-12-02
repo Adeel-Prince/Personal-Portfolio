@@ -3,6 +3,24 @@ import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
 
 const projects = [
   {
+    title: "Roomify - AI-Powered 3D Architectural Visualization",
+    description:
+      "A full-stack AI-powered architectural visualization platform that transforms uploaded 2D floor plans into 3D renders. Built with React 19, React Router, TypeScript, and Tailwind CSS, leveraging Puter.js and Puter Workers for AI-powered processing. Features interactive comparison sliders to explore and compare architectural visualizations.",
+    image: "/projects/roomify.png",
+    tags: [
+      "React 19",
+      "React Router",
+      "TypeScript",
+      "Tailwind CSS",
+      "Puter.js",
+      "Puter Workers",
+      "AI",
+      "3D Visualization",
+    ],
+    link: "https://roomify-3d.puter.site",
+    github: "https://github.com/Adeel-Prince/Roomify",
+  },
+  {
     title: "University Course Management System (UCMS)",
     description:
       "A full-stack university management application featuring a dashboard and six modules for managing students, departments, instructors, courses, enrollments, and grades. Built with Next.js, TypeScript, Node.js, Express.js, and PostgreSQL, with REST APIs, CRUD operations, search, filtering, and academic reporting. Deployed using Vercel and Neon Cloud.",
@@ -28,9 +46,9 @@ const projects = [
     image: "/projects/project1.png",
     tags: [
       "React Native",
-      "Typescript",
-      "NodeJS",
-      "ExpressJS",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
       "MongoDB",
       "Stripe",
     ],
@@ -38,13 +56,20 @@ const projects = [
     github: "https://github.com/Adeel-Prince/Ecommerce-Mobile-App-FYP.git",
   },
   {
-    title: "Media Search Web",
+    title: "Chatvine Chat-Web-App",
     description:
-      "A responsive media search web application built with ReactJS, providing an intuitive interface for discovering and exploring media content. The project uses Redux and Redux Toolkit for efficient state management, with Tailwind CSS for a clean and responsive user interface.",
-    image: "/projects/project2.png",
-    tags: ["ReactJS", "Redux", "Redux Toolkit", "Tailwind"],
+      "A real-time chat web application built with ReactJS, enabling users to communicate through a responsive and interactive interface. The project uses React Router for navigation, Node.js and Express.js for backend services, Socket.io for real-time messaging, and MongoDB for data management.",
+    image: "/projects/project4.png",
+    tags: [
+      "ReactJS",
+      "React Router",
+      "ExpressJS",
+      "NodeJS",
+      "Socket.io",
+      "MongoDB",
+    ],
     link: "#",
-    github: "https://github.com/Adeel-Prince/React-with-ReduxToolkit.git",
+    github: "https://github.com/Adeel-Prince/Chatvine-Web-App.git",
   },
   {
     title: "URL's Hub: URL Shortener Web",
@@ -63,20 +88,13 @@ const projects = [
     github: "https://github.com/Adeel-Prince?tab=repositories",
   },
   {
-    title: "Chatvine Chat-Web-App",
+    title: "Media Search Web",
     description:
-      "A real-time chat web application built with ReactJS, enabling users to communicate through a responsive and interactive interface. The project uses React Router for navigation, Node.js and Express.js for backend services, Socket.io for real-time messaging, and MongoDB for data management.",
-    image: "/projects/project4.png",
-    tags: [
-      "ReactJS",
-      "React Router",
-      "ExpressJS",
-      "NodeJS",
-      "Socket.io",
-      "MongoDB",
-    ],
+      "A responsive media search web application built with ReactJS, providing an intuitive interface for discovering and exploring media content. The project uses Redux and Redux Toolkit for efficient state management, with Tailwind CSS for a clean and responsive user interface.",
+    image: "/projects/project2.png",
+    tags: ["ReactJS", "Redux", "Redux Toolkit", "Tailwind"],
     link: "#",
-    github: "https://github.com/Adeel-Prince/Chatvine-Web-App.git",
+    github: "https://github.com/Adeel-Prince/React-with-ReduxToolkit.git",
   },
 ];
 

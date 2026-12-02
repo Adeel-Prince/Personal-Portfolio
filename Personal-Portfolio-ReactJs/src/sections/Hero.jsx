@@ -27,19 +27,28 @@ const skills = [
   "GitHub",
 ];
 
-// here is function of contact me button..........
-const handleContactClick = () => {
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  };
+// Fixed positions for animated background dots
+const backgroundDots = Array.from({ length: 30 }, (_, idx) => ({
+  left: `${(idx * 37 + 13) % 100}%`,
+  top: `${(idx * 53 + 17) % 100}%`,
+  duration: `${15 + ((idx * 7) % 20)}s`,
+  delay: `${(idx * 3) % 5}s`,
+}));
 
-  // here is the function of Dowloade CV button.......
-  const handleDownloadCV = () => {
+// Contact Me button
+const handleContactClick = () => {
+  const contactSection = document.getElementById("contact");
+
+  if (contactSection) {
+    contactSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+};
+
+// Download CV button
+const handleDownloadCV = () => {
   const link = document.createElement("a");
   link.href = "/Adeel-Ahmad-CV.pdf";
   link.download = "Adeel-Ahmad-CV.pdf";
@@ -47,6 +56,7 @@ const handleContactClick = () => {
   link.click();
   link.remove();
 };
+
 export const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -62,19 +72,16 @@ export const Hero = () => {
 
       {/* Green Dots */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(30)].map((_, idx) => (
+        {backgroundDots.map((dot, idx) => (
           <div
             key={idx}
             className="absolute w-1.5 h-1.5 rounded-full opacity-60"
             style={{
               backgroundColor: "#20B2A6",
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animation: `slow-drift ${
-                15 + Math.random() * 20
-              }s ease-in-out infinite`,
-              animationDelay: `${Math.random() * 5}s`,
-          
+              left: dot.left,
+              top: dot.top,
+              animation: `slow-drift ${dot.duration} ease-in-out infinite`,
+              animationDelay: dot.delay,
             }}
           />
         ))}
@@ -88,34 +95,37 @@ export const Hero = () => {
             <div className="animate-fade-in">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary">
                 <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-                Software Engineer • Frontend Specialist
+                Software Engineer • Full-Stack Specialist
               </span>
             </div>
 
             {/* Headline */}
             <div className="space-y-4">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
-                 Crafting <span className="text-primary glow-text">digital</span>
+                Crafting <span className="text-primary glow-text">digital</span>
                 <br />
-                experiences with 
+                experiences with
                 <br />
                 <span className="font-serif italic font-normal text-white">
                   precision.
                 </span>
               </h1>
+
               <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
-                Hi, I'm Adeel Ahmad — a Software Engineer specializing in React, JavaScript, and TypeScript. I engineer high-performance, scalable web architectures and full-stack solutions that users love. 
+                Hi, I'm Adeel Ahmad — a Software Engineer specializing in React,
+                JavaScript, and TypeScript. I engineer high-performance,
+                scalable web architectures and full-stack solutions that users
+                love.
               </p>
             </div>
 
             {/* CTAs */}
             <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
-              <Button size="lg"
-              onClick={handleContactClick}>
+              <Button size="lg" onClick={handleContactClick}>
                 Contact Me <ArrowRight className="w-5 h-5" />
               </Button>
-              <AnimatedBorderButton
-              onClick={handleDownloadCV}>
+
+              <AnimatedBorderButton onClick={handleDownloadCV}>
                 <Download className="w-5 h-5" />
                 Download CV
               </AnimatedBorderButton>
@@ -123,32 +133,40 @@ export const Hero = () => {
 
             {/* Social Links */}
             <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
-              <span className="text-sm text-muted-foreground">Follow me: </span>
+              <span className="text-sm text-muted-foreground">Follow me:</span>
+
               {[
                 { icon: Github, href: "https://github.com/Adeel-Prince" },
-                { icon: Linkedin, href: "https://www.linkedin.com/in/adeelahmad-dev/" },
+                {
+                  icon: Linkedin,
+                  href: "https://www.linkedin.com/in/adeelahmad-dev/",
+                },
                 { icon: Phone, href: "https://wa.me/923204316958" },
               ].map((social, idx) => (
                 <a
                   key={idx}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
                 >
-                  {<social.icon className="w-5 h-5" />}
+                  <social.icon className="w-5 h-5" />
                 </a>
               ))}
             </div>
           </div>
+
           {/* Right Column - Profile Image */}
-          <div className="relatice animate-fade-in animation-delay-300">
+          <div className="relative animate-fade-in animation-delay-300">
             {/* Profile Image */}
             <div className="relative max-w-md mx-auto">
               <div
-                className="absolute inset-0 
-              rounded-3xl bg-linear-to-br 
-              from-primary/30 via-transparent 
-              to-primary/10 blur-2xl animate-pulse"
+                className="absolute inset-0
+                rounded-3xl bg-linear-to-br
+                from-primary/30 via-transparent
+                to-primary/10 blur-2xl animate-pulse"
               />
+
               <div className="relative glass rounded-3xl p-2 glow-border">
                 <img
                   src="/profile-photo.jpg"
@@ -165,6 +183,7 @@ export const Hero = () => {
                     </span>
                   </div>
                 </div>
+
                 {/* Stats Badge */}
                 <div className="absolute -top-4 -left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500">
                   <div className="text-2xl font-bold text-primary">2+</div>
@@ -182,15 +201,18 @@ export const Hero = () => {
           <p className="text-sm text-muted-foreground mb-6 text-center">
             Technologies I work with
           </p>
+
           <div className="relative overflow-hidden">
             <div
               className="absolute left-0 top-0 bottom-0 w-32
-             bg-linear-to-r from-background to-transparent z-10"
+              bg-linear-to-r from-background to-transparent z-10"
             />
+
             <div
               className="absolute right-0 top-0 bottom-0 w-32
-             bg-linear-to-l from-background to-transparent z-10"
+              bg-linear-to-l from-background to-transparent z-10"
             />
+
             <div className="flex animate-marquee">
               {[...skills, ...skills].map((skill, idx) => (
                 <div key={idx} className="shrink px-8 py-4">
@@ -204,9 +226,10 @@ export const Hero = () => {
         </div>
       </div>
 
+      {/* Scroll Indicator */}
       <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 
-      animate-fade-in animation-delay-800"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2
+        animate-fade-in animation-delay-800"
       >
         <a
           href="#about"
